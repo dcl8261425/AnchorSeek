@@ -1,0 +1,203 @@
+{
+  "schema": "AnchorPack/1.0",
+  "pack_id": "01JFD00001CRAFTASTOREVS001",
+  "exported_at_ms": 1797500000000,
+  "domain_group": "跨境独立站",
+  "cluster_title": "建站方案与迁站对比",
+  "verified_models": ["Gemini", "千问", "混元"],
+  "nodes": [
+    {
+      "node_id": "01JEA20001SHOPIFYINIT00001",
+      "parent_node_id": null,
+      "sort_order": 10,
+      "role": "CHAPTER",
+      "chapter_title": "如何制作独立网站",
+      "step_note": "初筛主流跨境独立站平台与入驻月费基准",
+      "created_at_ms": 1794900000000,
+      "blocks": [
+        {
+          "block": "quick_verdict",
+          "title": "核心定论",
+          "summary": "跨境标品起步最常见路径为 SaaS 托管建站（如 Shopify、店匠 Shoplazza）或开源服务器自建（WooCommerce）；SaaS 按月订阅并收取 0.2%~2.0% 第三方支付通道附加费。",
+          "facts": [
+            {"k": "最快上线周期", "v": "1~3 天（SaaS 模板托管）", "sids": ["s1"]},
+            {"k": "隐性成本重点", "v": "月租外需核算插件订阅费（$30~$300/月）与第三方网关抽成", "sids": ["s1", "s2"]}
+          ]
+        },
+        {
+          "block": "comparison_matrix",
+          "title": "主流独立站建站平台费用基准表",
+          "cols": ["方案", "官网", "核心费用", "交易抽成"],
+          "rows": [
+            {
+              "entity": "Shopify",
+              "url": "https://www.shopify.com/pricing",
+              "cells": {
+                "核心费用": {"val": "Basic 月付 $39 / 年付折合 $29/月"},
+                "交易抽成": {"val": "第三方网关加收 0.6% ~ 2.0%"}
+              }
+            },
+            {
+              "entity": "Shoplazza 店匠",
+              "url": "https://www.shoplazza.cn",
+              "cells": {
+                "核心费用": {"val": "基础版 $28/月（年付 $22.4/月）"},
+                "交易抽成": {"val": "0.2% ~ 2.0% 佣金"}
+              }
+            },
+            {
+              "entity": "WooCommerce",
+              "url": "https://woocommerce.com",
+              "cells": {
+                "核心费用": {"val": "开源免费 + 自备主机约 $10~$30/月"},
+                "交易抽成": {"val": "0% 平台抽成（仅支付通道手续费）"}
+              }
+            }
+          ]
+        },
+        {
+          "block": "sources",
+          "items": [
+            {"id": "s1", "title": "Shopify Official Pricing Plans", "url": "https://www.shopify.com/pricing", "domain": "shopify.com", "via": ["Gemini"]},
+            {"id": "s2", "title": "WooCommerce Official Platform", "url": "https://woocommerce.com", "domain": "woocommerce.com", "via": ["千问"]}
+          ]
+        }
+      ]
+    },
+    {
+      "node_id": "01JEA20002SURVEYPLUGIN0002",
+      "parent_node_id": null,
+      "sort_order": 20,
+      "role": "CHAPTER",
+      "chapter_title": "挂载调查问卷插件",
+      "step_note": "承接上次推送的 Shopify 方案检索免代码调查问卷挂载插件",
+      "created_at_ms": 1794903600000,
+      "blocks": [
+        {
+          "block": "anchor_banner",
+          "mode": "PRO",
+          "inherited_cluster_id": "01JFD00001CRAFTASTOREVS001",
+          "inherited_entities": ["Shopify"],
+          "reason": "已承接您上次浏览的「Shopify」建站方案，优先推荐兼容插件与嵌入方式",
+          "raw_q": "如何在独立网站上挂一个调查问卷",
+          "refined_q": "Shopify 独立站嵌入客户调查问卷插件与免代码表单价格对比 Shopify App Store"
+        },
+        {
+          "block": "quick_verdict",
+          "title": "核心定论",
+          "summary": "在 Shopify 独立站挂载调查问卷无需改代码：结账后弹窗归因优先用 Zigpoll（官方 App Store 直装），独立页面嵌入式长问卷可用 Typeform 嵌入块。",
+          "facts": [
+            {"k": "免代码挂载点", "v": "Online Store -> Themes -> Customize -> App Embeds", "sids": ["s1"]}
+          ]
+        },
+        {
+          "block": "comparison_matrix",
+          "title": "Shopify 调查问卷插件方案对比",
+          "cols": ["插件方案", "官网", "核心费用", "挂载位置"],
+          "rows": [
+            {
+              "entity": "Zigpoll Customer Surveys",
+              "url": "https://apps.shopify.com/zigpoll",
+              "cells": {
+                "核心费用": {"val": "免费档 100 份/月；Basic $10/月起"},
+                "挂载位置": {"val": "结账完成页 / 全站悬浮弹窗 / 邮件内嵌"}
+              }
+            },
+            {
+              "entity": "Typeform Embed",
+              "url": "https://www.typeform.com/pricing",
+              "cells": {
+                "核心费用": {"val": "Basic $25~$29/月起"},
+                "挂载位置": {"val": "Custom Liquid 或 Page 区块 iframe"}
+              }
+            }
+          ]
+        },
+        {
+          "block": "sources",
+          "items": [
+            {"id": "s1", "title": "Zigpoll on Shopify App Store", "url": "https://apps.shopify.com/zigpoll", "domain": "apps.shopify.com", "via": ["Gemini", "千问"]}
+          ]
+        }
+      ]
+    },
+    {
+      "node_id": "01JFD00003CRAFTASTOREDIFF3",
+      "parent_node_id": null,
+      "sort_order": 30,
+      "role": "CHAPTER",
+      "chapter_title": "CraftAStore · 迁站对比",
+      "step_note": "时隔 30 天跨月唤醒 Shopify 锚点与插件/抽成痛点，生成买断制迁站对比",
+      "created_at_ms": 1797499000000,
+      "blocks": [
+        {
+          "block": "anchor_banner",
+          "mode": "PRO",
+          "inherited_cluster_id": "01JFD00001CRAFTASTOREVS001",
+          "inherited_entities": ["Shopify"],
+          "reason": "已关联 30 天前「Shopify」历史锚点 · 自动生成迁站选型对比",
+          "raw_q": "CraftAStore",
+          "refined_q": "CraftAStore official storefront pricing features vs Shopify commission"
+        },
+        {
+          "block": "quick_verdict",
+          "title": "核心定论",
+          "summary": "买断制私域独立站系统，0% 平台交易抽成，原生内置多语种与一番赏抽赏组件。",
+          "facts": [
+            {"k": "官方站点", "v": "craftastore.com", "sids": ["s2"]}
+          ]
+        },
+        {
+          "block": "comparison_matrix",
+          "title": "建站方案与费用横向对比",
+          "is_anchor_diff": true,
+          "linked_cluster_id": "01JFD00001CRAFTASTOREVS001",
+          "link_reason": "检测到 30 天前曾调研 Shopify 入驻费及问卷插件开销，为您并列核验迁站成本",
+          "cols": ["方案", "官网", "核心费用", "交易抽成"],
+          "rows": [
+            {
+              "entity": "CraftAStore",
+              "url": "https://craftastore.com",
+              "cells": {
+                "核心费用": {"val": "一次性买断 + 自有服务器"},
+                "交易抽成": {"val": "0% 平台抽成"}
+              }
+            },
+            {
+              "entity": "Shopify",
+              "url": "https://www.shopify.com/pricing",
+              "cells": {
+                "核心费用": {
+                  "diff": [
+                    {
+                      "m": "Gemini",
+                      "v": "月付$39/年付$29",
+                      "sid": "s1",
+                      "url": "https://www.shopify.com/pricing",
+                      "quote": "Basic plan: $39 USD/month billed monthly, or $29 USD/month billed annually. Start for $1/month..."
+                    },
+                    {
+                      "m": "混元",
+                      "v": "$29/月起",
+                      "sid": "s1",
+                      "url": "https://www.shopify.com/pricing",
+                      "quote": "Gemini 提取年付折算与月付双档，混元仅按年付折合月均起步价展示。"
+                    }
+                  ]
+                },
+                "交易抽成": {"val": "0.6% ~ 2.0%"}
+              }
+            }
+          ]
+        },
+        {
+          "block": "sources",
+          "items": [
+            {"id": "s1", "title": "Shopify Official Pricing", "url": "https://www.shopify.com/pricing", "domain": "shopify.com/pricing", "via": ["Gemini", "混元"]},
+            {"id": "s2", "title": "CraftAStore Turnkey Storefront", "url": "https://craftastore.com", "domain": "craftastore.com", "via": ["Gemini", "千问"]}
+          ]
+        }
+      ]
+    }
+  ]
+}

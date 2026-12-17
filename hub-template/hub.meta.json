@@ -1,0 +1,7 @@
+{
+  "hub_id": "anchorseek-starter-hub",
+  "hub_title": "AnchorSeek 开源实证意图库示例源",
+  "maintainer": "AnchorSeek Community",
+  "description": "零服务器静态 GitHub 意图簇订阅源模板（包含港美股财报口径校准、艾尔登法环排障树、独立站迁站对比 3 个开箱示例包）",
+  "home_url": "https://github.com/your-org/your-anchor-hub"
+}

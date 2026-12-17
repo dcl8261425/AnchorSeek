@@ -1,0 +1,69 @@
+{
+  "schema": "AnchorHub/1.0",
+  "hub_id": "anchorseek-starter-hub",
+  "hub_title": "AnchorSeek 开源实证意图库示例源",
+  "maintainer": "AnchorSeek Community",
+  "description": "零服务器静态 GitHub 意图簇订阅源模板（包含港美股财报口径校准、艾尔登法环排障树、独立站迁站对比 3 个开箱示例包）",
+  "home_url": "https://github.com/your-org/your-anchor-hub",
+  "updated_at_ms": 1797592800000,
+  "packs": [
+    {
+      "pack_id": "01JFD00009TECHEARNINGSPK09",
+      "domain_group": "港美股科技投研",
+      "cluster_title": "英伟达 vs 腾讯控股财报口径与核心指标对比",
+      "summary": "跨市场对比英伟达（NASDAQ: NVDA）与腾讯控股（0700.HK）时，首要防坑点是「财年日历错位」与「会计准则口径」：英伟达财年比自然年提前约 11 个月（如 FY2026 全年营收 $215.9B 实际对应自然年 2025 年 2 月至 2026 年 1 月），不可与腾讯自然年季报直接按同名年份硬比；两者商业模…",
+      "tags": [
+        "港美股科技投研",
+        "英伟达 NVIDIA",
+        "腾讯控股 Tencent"
+      ],
+      "verified_models": [
+        "千问",
+        "混元"
+      ],
+      "node_count": 1,
+      "updated_at_ms": 1797592800000,
+      "pack_url": "./packs/tech-earnings-nvidia-vs-tencent.anchor.json",
+      "sha256": "21faa1b91091fb2d356a8dd920bc1a0f9b0139cbc4653c3bc8f11b9dfd3bb4e5"
+    },
+    {
+      "pack_id": "01JFD00002ELDENRINGVARRE02",
+      "domain_group": "艾尔登法环",
+      "cluster_title": "白面具支线",
+      "summary": "完成白面具梵雷（White Mask Varré）支线可在蒙格温王朝中段通过红色反入侵召唤印击败他，直接获得出血锤武器「梵雷的花束」；1.06 补丁后全程支持纯离线单机完成。",
+      "tags": [
+        "艾尔登法环"
+      ],
+      "verified_models": [
+        "Gemini",
+        "千问"
+      ],
+      "node_count": 2,
+      "updated_at_ms": 1797500500000,
+      "pack_url": "./packs/elden-ring-white-mask-varre.anchor.json",
+      "sha256": "35479140a8f214d826d4bdc8b1f630c052c4985188d65e8e2cdf49bb0c737144"
+    },
+    {
+      "pack_id": "01JFD00001CRAFTASTOREVS001",
+      "domain_group": "跨境独立站",
+      "cluster_title": "建站方案与迁站对比",
+      "summary": "跨境标品起步最常见路径为 SaaS 托管建站（如 Shopify、店匠 Shoplazza）或开源服务器自建（WooCommerce）；SaaS 按月订阅并收取 0.2%~2.0% 第三方支付通道附加费。",
+      "tags": [
+        "跨境独立站",
+        "Shopify",
+        "Shoplazza 店匠",
+        "WooCommerce",
+        "Zigpoll Customer Surveys"
+      ],
+      "verified_models": [
+        "Gemini",
+        "千问",
+        "混元"
+      ],
+      "node_count": 3,
+      "updated_at_ms": 1797500000000,
+      "pack_url": "./packs/indie-store-craftastore-vs-shopify.anchor.json",
+      "sha256": "31959dfb3c1481ba30d1e44efc2148efd3776fcb417a6dc84c6ca8b6284cae4e"
+    }
+  ]
+}

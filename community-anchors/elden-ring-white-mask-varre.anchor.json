@@ -1,0 +1,151 @@
+{
+  "schema": "AnchorPack/1.0",
+  "pack_id": "01JFD00002ELDENRINGVARRE02",
+  "exported_at_ms": 1797500500000,
+  "domain_group": "艾尔登法环",
+  "cluster_title": "白面具支线",
+  "verified_models": ["Gemini", "千问"],
+  "nodes": [
+    {
+      "node_id": "01JFD00020VARREMAINFLOW001",
+      "parent_node_id": null,
+      "sort_order": 10,
+      "role": "CHAPTER",
+      "chapter_title": "白面具支线流程",
+      "step_note": "获取武器「梵雷的花束」与纯血骑士勋章完整 5 步章节",
+      "created_at_ms": 1797495000000,
+      "blocks": [
+        {
+          "block": "quick_verdict",
+          "title": "核心定论",
+          "summary": "完成白面具梵雷（White Mask Varré）支线可在蒙格温王朝中段通过红色反入侵召唤印击败他，直接获得出血锤武器「梵雷的花束」；1.06 补丁后全程支持纯离线单机完成。",
+          "facts": [
+            {"k": "最终奖励武器", "v": "梵雷的花束（自带高感应出血累积）", "sids": ["s1"]},
+            {"k": "硬性死档红线", "v": "严禁在反入侵白面具之前击杀鲜血君王·蒙格", "sids": ["s1"]}
+          ]
+        },
+        {
+          "block": "step_playbook",
+          "title": "主线步骤",
+          "steps": [
+            {
+              "no": 1,
+              "name": "引导之始初见对话",
+              "act": "开局出漂流墓地与引导之始赐福点的白面具对话；随后击败接肢葛瑞克并在圆桌厅堂见过双指后，白面具将搬离引导之始。",
+              "params": ["宁姆格福 · 引导之始", "前置：见圆桌双指"],
+              "sids": ["s1"]
+            },
+            {
+              "no": 2,
+              "name": "蔷薇教堂拿溃烂血指（湖之利耶尼亚）",
+              "act": "前往湖之利耶尼亚「蔷薇教堂」正门与白面具对话，选择「双指不对劲」获得 5 个溃烂血指。",
+              "params": ["湖之利耶尼亚 · 蔷薇教堂"],
+              "sids": ["s1"]
+            },
+            {
+              "no": 3,
+              "name": "完成入侵任务（联机 3 次 或 离线打兽爪 1 次）",
+              "act": "联机使用溃烂血指入侵任意玩家 3 次（胜负退出均算数）；离线玩家直接去亚坛高原「蠕血废墟」触碰红符击败“兽爪”马格纳斯 1 次即可。",
+              "params": ["亚坛高原 · 蠕血废墟（离线替代）"],
+              "sids": ["s1"]
+            },
+            {
+              "no": 4,
+              "name": "浸染指头女巫之血换取勋章",
+              "act": "回蔷薇教堂领「立誓布」，前往四钟楼传回「候王礼拜堂」或利耶尼亚「镇静教堂」染指头女巫血，交还白面具获得「纯血骑士勋章」。",
+              "params": ["四钟楼 -> 候王礼拜堂 / 镇静教堂"],
+              "sids": ["s1"]
+            },
+            {
+              "no": 5,
+              "name": "王朝庙中段触碰红符拿「梵雷的花束」",
+              "act": "使用纯血骑士勋章传送至蒙格温王朝，一路推进到「王朝庙（中段）」赐福点前的黑暗山洞口，触碰地上红色入侵标记击败白面具，回原世界对话拾取「梵雷的花束」。",
+              "params": ["蒙格温王朝 · 王朝庙（中段）"],
+              "sids": ["s1"]
+            }
+          ],
+          "pitfalls": [
+            {
+              "level": "FATAL",
+              "q": "提前击杀鲜血君王蒙格导致红符消失",
+              "a": "若先击败关底 Boss 鲜血君王·蒙格，王朝庙中段地上的红色反入侵印会永久消失，本周目彻底无法拿到梵雷的花束。",
+              "sids": ["s1"]
+            }
+          ]
+        },
+        {
+          "block": "sources",
+          "items": [
+            {"id": "s1", "title": "White Mask Varre Questline - Elden Ring Wiki", "url": "https://eldenring.wiki.fextralife.com/White+Mask+Varre", "domain": "fextralife.com", "via": ["Gemini", "千问"]}
+          ]
+        }
+      ]
+    },
+    {
+      "node_id": "01JFD00021VARREMISSINGBR02",
+      "parent_node_id": "01JFD00020VARREMAINFLOW001",
+      "sort_order": 11,
+      "role": "BRANCH",
+      "chapter_title": "排障：白面具NPC不见了",
+      "step_note": "在步骤 2 下追问「为什么我的白面具npc不见了？」生成的 4 种进度对照分支",
+      "created_at_ms": 1797498000000,
+      "blocks": [
+        {
+          "block": "anchor_banner",
+          "mode": "ECO",
+          "inherited_cluster_id": "01JFD00002ELDENRINGVARRE02",
+          "inherited_entities": ["白面具梵雷", "梵雷的花束"],
+          "reason": "已绑定当前章节「艾尔登法环 · 白面具支线 -> 步骤 2 蔷薇教堂」上下文进行排障",
+          "raw_q": "为什么我的白面具npc不见了？",
+          "refined_q": "艾尔登法环 白面具梵雷 NPC 不见了 蔷薇教堂 引导之始 消失原因 White Mask Varre missing"
+        },
+        {
+          "block": "step_playbook",
+          "title": "主线步骤与排障分支对照",
+          "steps": [
+            {
+              "no": 1,
+              "name": "引导之始初见对话",
+              "act": "开局出门对话；见双指后搬离此处。",
+              "params": ["引导之始"],
+              "sids": ["s1"]
+            },
+            {
+              "no": 2,
+              "name": "蔷薇教堂拿溃烂血指（湖之利耶尼亚）",
+              "act": "湖之利耶尼亚蔷薇教堂正门口对话拿溃烂血指。",
+              "params": ["蔷薇教堂"],
+              "sids": ["s1"]
+            }
+          ],
+          "pitfalls": [
+            {
+              "level": "FATAL",
+              "q": "提前击杀鲜血君王蒙格",
+              "a": "王朝庙中段红符永久消失，本周目无法获取梵雷的花束。",
+              "sids": ["s1"]
+            },
+            {
+              "level": "DESYNC",
+              "q": "尚未进圆桌厅堂见双指",
+              "a": "击败接肢葛瑞克但还未推开圆桌厅堂双指大门对话前，NPC 仍留在宁姆格福「引导之始」，不会出现在蔷薇教堂。",
+              "sids": ["s1"]
+            },
+            {
+              "level": "TIP",
+              "q": "误砍红名敌对状态 或 已给完勋章",
+              "a": "若曾误砍成敌对，前往利耶尼亚「结缘教堂」用星星泪滴赎罪即可恢复；若已拿到纯血骑士勋章，他会正常从蔷薇教堂消失并变为王朝庙中段洞口地上的红符。",
+              "sids": ["s1"]
+            }
+          ]
+        },
+        {
+          "block": "sources",
+          "items": [
+            {"id": "s1", "title": "White Mask Varre Location & Troubleshooting", "url": "https://eldenring.wiki.fextralife.com/White+Mask+Varre", "domain": "fextralife.com", "via": ["本机净水直抓"]}
+          ]
+        }
+      ]
+    }
+  ]
+}

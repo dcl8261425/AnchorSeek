@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src 'self';" />
+  <title>AnchorSeek · 零广告意图簇搜索引擎</title>
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP HEADER BAR (Strictly 1:1 with PC UI Mockup) -->
+    <header class="top-header no-print">
+      <div class="brand-area" id="btnHomePortal" title="返回意图簇归档桌面">
+        <svg class="anchor-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="5" r="3"></circle>
+          <line x1="12" y1="22" x2="12" y2="8"></line>
+          <path d="M5 12H2a10 10 0 0 0 20 0h-3"></path>
+        </svg>
+        <span class="brand-name">AnchorSeek</span>
+        <span class="version-pill">v1.1.4</span>
+      </div>
+
+      <form class="search-form" id="searchForm" autocomplete="off">
+        <div class="search-box-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="searchInput" class="search-input" placeholder="检索真实方案、价格对比、游戏攻略或步骤..." />
+          <button type="button" id="btnIncognito" class="incognito-btn" title="单次无痕检索（不读旧锚点、不写记忆库）">无痕</button>
+          <span class="hotkey-badge">Alt+Space</span>
+        </div>
+      </form>
+
+      <div class="mode-switch" role="group" aria-label="检索算力模式">
+        <button type="button" class="mode-btn" id="btnModeEco" data-mode="ECO">省钱 ECO</button>
+        <button type="button" class="mode-btn active-pro" id="btnModePro" data-mode="PRO">深搜 PRO</button>
+      </div>
+
+      <div class="provider-bar" id="providerCheckboxes">
+        <!-- Populated dynamically from local keyring -->
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="action-btn" id="btnOpenLanSync">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <polyline points="1 20 1 14 7 14"></polyline>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+          </svg>
+          <span>局域网同步</span>
+        </button>
+        <button type="button" class="action-btn" id="btnCopyMarkdown" title="一键复制当前条目为 Markdown（按住 Shift 点击可直接下载整簇 .md 文件）">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span id="lblCopyMarkdown">复制 MD</span>
+        </button>
+        <button type="button" class="action-btn" id="btnExportDualSoulPDF">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+          </svg>
+          <span>导出双魂 PDF</span>
+        </button>
+        <button type="button" class="icon-btn" id="btnOpenSettings" title="官方 API 密钥、导入双魂 PDF/JSON、画像主权与 GitHub 意图库订阅">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0 4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN BODY: LEFT INTENT CLUSTER TREE + RIGHT PURE-HTML RESULT CANVAS -->
+    <div class="workspace-body">
+      <aside class="sidebar no-print">
+        <div class="sidebar-header">
+          <span class="sidebar-title" title="支持直接拖拽条目或分类合并，悬停点击 ⋯ 整理">意图簇目录</span>
+          <div class="sidebar-tools">
+            <button type="button" class="mini-tool-btn mini-tool-new" id="btnCreateClusterQuick" title="纯本地 0-Token 新建空白意图分类/课题（也可在搜索框直接输入“意图 个人健康”）">+新建</button>
+            <button type="button" class="mini-tool-btn mini-tool-accent" id="btnOpenExploreHubsQuick" title="订阅静态 GitHub 意图簇 JSON 库并无损增量同步">探索库</button>
+            <button type="button" class="mini-tool-btn" id="btnImportPackQuick" title="导入双魂 PDF / .anchor.json / Gist URL">导入</button>
+            <button type="button" class="mini-tool-btn" id="btnBrowserColdStart" title="从本地浏览器最近 90 天搜索词预览生成初始锚点">冷启动</button>
+          </div>
+        </div>
+        <div class="local-search-wrap" id="localSearchWrap">
+          <svg class="local-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+          <input type="text" id="localLibrarySearchInput" class="local-search-input" placeholder="搜索本地库（标题/表格/步骤）Ctrl+K" autocomplete="off" />
+          <span id="localSearchCount" class="local-search-count hidden"></span>
+          <button type="button" id="btnClearLocalSearch" class="local-search-clear hidden" title="清空筛选 (Esc)">×</button>
+        </div>
+        <div id="focusContextPill" class="focus-context-pill hidden"></div>
+        <nav class="cluster-tree" id="clusterTree">
+          <!-- Rendered dynamically from SQLite DomainTreeGroup[] -->
+        </nav>
+      </aside>
+
+      <main class="result-stage">
+        <div id="statusProgressStrip" class="status-strip hidden no-print">
+          <div id="statusProgressInner" class="status-strip-inner"></div>
+        </div>
+        <div id="printBookHeader" class="print-only"></div>
+        <div id="resultCanvas" class="result-canvas">
+          <!-- Pure Structured HTML Blocks rendered here -->
+        </div>
+        <footer class="stage-footer no-print">
+          <div class="footer-sources" id="footerSources">来源参考：暂无</div>
+          <div class="footer-engine-tag" id="footerStatusTag">零广告净水引擎 · 本地 SQLite 已归档</div>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- FLOATING CLASS-A CONFLICT EVIDENCE POPOVER -->
+  <div id="evidencePopover" class="evidence-popover hidden no-print" role="dialog" aria-label="多模型分歧来源依据"></div>
+
+  <!-- FLOATING SIDEBAR TREE CONTEXT MENU -->
+  <div id="treeActionMenu" class="tree-action-menu hidden no-print" role="menu"></div>
+
+  <!-- MODAL 1: SETTINGS, OFFICIAL APIS, IMPORT/EXPORT, PROFILE GLASS-BOX & DECENTRALIZED EXPLORE HUBS -->
+  <div id="modalSettings" class="modal-backdrop hidden no-print">
+    <div class="modal-card modal-wide">
+      <div class="modal-head">
+        <h3>模型接口配置 · 双魂包导入导出 · 本地画像主权 · GitHub 意图库订阅</h3>
+        <button type="button" class="close-x" data-close="modalSettings">×</button>
+      </div>
+      <div class="modal-tabs">
+        <button type="button" class="tab-btn active" data-tab="tabProviders">官方接口与免费/本地算力</button>
+        <button type="button" class="tab-btn" data-tab="tabImportExport">导入/导出 (.pdf / .anchor.json)</button>
+        <button type="button" class="tab-btn" data-tab="tabProfile">本地三格画像与快照回滚</button>
+        <button type="button" class="tab-btn" data-tab="tabExploreHubs">探索订阅源 (GitHub 意图库)</button>
+      </div>
+      <div class="modal-body">
+        <section id="tabProviders" class="tab-pane">
+          <p class="hint-line">密钥采用操作系统级物理隔离加密（Windows DPAPI / 本地 AES-256-GCM），绝不写入 SQLite 记忆库。混元默认已接入腾讯云 <strong>TokenHub (hy4-flash / hy4)</strong>，亦可自定义任意 OpenAI 兼容接口地址。</p>
+          <div id="providersConfigList" class="providers-table-wrap"></div>
+          <div class="modal-foot-row">
+            <button type="button" class="primary-btn" id="btnSaveProviders">保存接口配置</button>
+          </div>
+        </section>
+
+        <section id="tabImportExport" class="tab-pane hidden">
+          <div class="split-two">
+            <div class="sub-box">
+              <h4>导入他人分享的双魂 PDF 或 .anchor.json</h4>
+              <p class="hint-line">外部导入包自动标记为 <code>imported</code> 参考锚点，可在任意步骤下追问打排障补丁，绝不反向污染您的个人身份画像。</p>
+              <input type="file" id="fileImportPack" accept=".pdf,.json" class="file-input" />
+              <div class="url-import-row">
+                <input type="url" id="inputGistURL" class="text-field" placeholder="或粘贴 GitHub Gist Raw / 博客 .anchor.json 链接..." />
+                <button type="button" class="action-btn" id="btnImportURL">URL 导入</button>
+              </div>
+            </div>
+            <div class="sub-box">
+              <h4>导出公开净身分享包 vs 私人全库冷备</h4>
+              <p class="hint-line">公开分享包自动 100% 剔除个人画像、待定孤立词与私人原话；私人备份仅限您本人换机恢复。</p>
+              <div class="btn-stack">
+                <button type="button" class="primary-btn" id="btnExportCurrentMD">导出当前意图簇 Markdown (.md · Obsidian / Notion 通用)</button>
+                <button type="button" class="action-btn" id="btnExportCurrentJSON">导出当前意图簇净身包 (.anchor.json)</button>
+                <button type="button" class="action-btn" id="btnExportPrivateBackup">导出私人全库冷备 (.backup.json · 勿公开分享)</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="tabProfile" class="tab-pane hidden">
+          <p class="hint-line">所有推理出的领域深度与待定孤立种子词 100% 本地明文可控；对外请求仅抽取脱敏领域深度，支持一键回滚历史快照。</p>
+          <div id="profileInspectorBox"></div>
+        </section>
+
+        <section id="tabExploreHubs" class="tab-pane hidden">
+          <p class="hint-line">零中心服务器静态订阅协议（<code>AnchorHub/1.0</code>）：仅拉取您主动订阅的 GitHub Raw / Pages / 静态镜像 <code>index.json</code> 源，自带 <strong>SHA-256 校验</strong>与<strong>保留本地追问分支及打勾进度的无损增量同步</strong>。项目内置 <code>hub-template/</code> 模板，放入 <code>.anchor.json</code> 即可 5 分钟自建公开意图库。</p>
+          <div class="hub-add-bar">
+            <input type="url" id="inputHubIndexURL" class="text-field" placeholder="粘贴静态 index.json 链接（如 https://raw.githubusercontent.com/<作者>/<仓库>/main/index.json）..." />
+            <button type="button" class="primary-btn" id="btnAddHub">添加订阅源</button>
+            <button type="button" class="action-btn" id="btnRefreshAllHubs" title="拉取已订阅源的最新 index.json 目录">↻ 全部刷新</button>
+          </div>
+          <div id="hubStatusMsg" class="hub-status-msg hidden"></div>
+          <div class="hub-toolbar-row">
+            <div id="hubSourcesBar" class="hub-sources-bar"></div>
+            <input type="text" id="inputHubPackFilter" class="text-field hub-filter-input" placeholder="筛选攻略标题 / 分类 / 标签..." autocomplete="off" />
+          </div>
+          <div id="hubPacksGrid" class="hub-packs-grid"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: LAN AUTO-DISCOVERY & X25519 ENCRYPTED BIDIRECTIONAL SYNC -->
+  <div id="modalLanSync" class="modal-backdrop hidden no-print">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>双端局域网直连同步（Windows / Mac / Linux ↔ Android）</h3>
+        <button type="button" class="close-x" id="btnCloseLanSync">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="hint-line">仅在此面板打开期间临时唤醒局域网 UDP 广播与随机高端口；采用 <strong>X25519 + PBKDF2 + AES-256-GCM</strong> 双向鉴权（连续输错 3 次口令自动熔断端口），按 <strong>ULID + 软删除墓碑</strong> 双向无损合并 API Key 与意图簇。</p>
+        <div class="sync-setup-row">
+          <input type="password" id="inputSyncPassword" class="text-field" placeholder="设置/输入双端一致的同步口令..." />
+          <button type="button" class="primary-btn" id="btnToggleSyncListen">开启本机等待发现</button>
+        </div>
+        <div id="localListenBanner" class="local-ip-banner hidden"></div>
+        <div class="peers-box">
+          <div class="peers-head">
+            <span>局域网内已自动发现的设备</span>
+            <button type="button" class="mini-tool-btn" id="btnRefreshPeers">刷新</button>
+          </div>
+          <div id="discoveredPeersList" class="peers-list">开启同步后将自动扫描网内对端设备...</div>
+        </div>
+        <div class="manual-ip-box">
+          <label class="small-label">路由器开启了 AP 隔离？手动输入对端显示的 IP:端口 直连兜底：</label>
+          <div class="url-import-row">
+            <input type="text" id="inputManualPeerAddr" class="text-field" placeholder="例如 192.168.1.108:54321" />
+            <label class="clone-chk"><input type="checkbox" id="chkForceClone" /> 强制以本机克隆覆盖对端</label>
+            <button type="button" class="primary-btn" id="btnConnectPeerSync">加密同步</button>
+          </div>
+        </div>
+        <div id="lanSyncResultMsg" class="sync-result-msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: LOCAL BROWSER 90-DAY SEARCH KEYWORDS TRANSPARENT PREVIEW COLD-START -->
+  <div id="modalBrowserHist" class="modal-backdrop hidden no-print">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>本地浏览器最近 90 天搜索词冷启动（透明预览）</h3>
+        <button type="button" class="close-x" data-close="modalBrowserHist">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="hint-line">已通过只读临时副本提取搜索引擎 URL 中的查询词（<code>?q= / ?wd=</code>），<strong>所有具体访问过的私密网址均已丢弃且临时文件已销毁</strong>。请预览并取消勾选任何不想纳入意图簇的词：</p>
+        <div id="browserKeywordsChecklist" class="kw-checklist"></div>
+        <div class="modal-foot-row">
+          <button type="button" class="primary-btn" id="btnConfirmColdStart">将勾选词导入待定种子池并初始化锚点</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: CLUSTER / NODE MERGE, MOVE, SPLIT & RENAME DIALOG -->
+  <div id="modalOrganize" class="modal-backdrop hidden no-print">
+    <div class="modal-card modal-compact">
+      <div class="modal-head">
+        <h3 id="orgModalTitle">整理意图条目</h3>
+        <button type="button" class="close-x" data-close="modalOrganize">×</button>
+      </div>
+      <form id="orgForm" class="modal-body org-form-body" autocomplete="off">
+        <p id="orgModalDesc" class="hint-line"></p>
+        <div id="orgTargetRow" class="org-field-row hidden">
+          <label class="small-label" for="orgTargetClusterSelect">选择目标课题</label>
+          <select id="orgTargetClusterSelect" class="text-field"></select>
+        </div>
+        <div id="orgGroupRow" class="org-field-row hidden">
+          <label class="small-label" for="orgNewGroupInput">一级分类名</label>
+          <input type="text" id="orgNewGroupInput" class="text-field" list="orgGroupSuggestions" placeholder="例如：港美股投研 / 艾尔登法环" />
+          <datalist id="orgGroupSuggestions"></datalist>
+        </div>
+        <div id="orgTitleRow" class="org-field-row hidden">
+          <label class="small-label" for="orgNewTitleInput">二级课题名</label>
+          <input type="text" id="orgNewTitleInput" class="text-field" placeholder="例如：财报与投资对比 / 女武神玛莲妮亚" />
+        </div>
+        <div class="modal-foot-row" style="gap:8px;">
+          <button type="button" class="action-btn" data-close="modalOrganize">取消</button>
+          <button type="submit" class="primary-btn" id="btnOrgConfirm">确认</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

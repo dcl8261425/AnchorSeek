@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AnchorSeek</string>
+    <string name="process_text_label">用 AnchorSeek 搜索</string>
+    <string name="import_dualsoul_pdf_label">导入 AnchorSeek 意图库</string>
+    <string name="widget_name">AnchorSeek 4×1 零广告搜索栏</string>
+</resources>

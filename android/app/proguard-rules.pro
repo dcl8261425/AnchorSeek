@@ -1,0 +1,3 @@
+-keep class anchorseekmobile.** { *; }
+-keep class go.** { *; }
+-dontwarn org.bouncycastle.**

@@ -1,0 +1,116 @@
+{
+  "schema": "AnchorPack/1.0",
+  "pack_id": "01JFD00009TECHEARNINGSPK09",
+  "exported_at_ms": 1797592800000,
+  "domain_group": "港美股科技投研",
+  "cluster_title": "英伟达 vs 腾讯控股财报口径与核心指标对比",
+  "verified_models": ["千问", "混元"],
+  "nodes": [
+    {
+      "node_id": "01JFD99010NVDATENCENT00001",
+      "parent_node_id": null,
+      "sort_order": 10,
+      "role": "CHAPTER",
+      "chapter_title": "跨市场财报对比（财年错位校准与资本开支核验）",
+      "step_note": "校准英伟达财年提前 11 个月的口径错位，并标注第三方估值站点 TTM PE 分歧",
+      "created_at_ms": 1797591500000,
+      "blocks": [
+        {
+          "block": "quick_verdict",
+          "title": "核心定论",
+          "summary": "跨市场对比英伟达（NASDAQ: NVDA）与腾讯控股（0700.HK）时，首要防坑点是「财年日历错位」与「会计准则口径」：英伟达财年比自然年提前约 11 个月（如 FY2026 全年营收 $215.9B 实际对应自然年 2025 年 2 月至 2026 年 1 月），不可与腾讯自然年季报直接按同名年份硬比；两者商业模式分别为数据中心算力硬件高增长与社交/游戏现金牛叠加重资本 AI 投入转型。",
+          "facts": [
+            {"k": "财年口径警示", "v": "英伟达财年编号比自然年大 1 年，对比单季增速前必须先对齐自然月区间", "sids": ["s1"]},
+            {"k": "交易渠道差异", "v": "腾讯主流动性在港股 0700.HK，美股 TCEHY 为场外 ADR（非美股主板上市）", "sids": ["s2"]}
+          ]
+        },
+        {
+          "block": "comparison_matrix",
+          "title": "英伟达 vs 腾讯控股核心财务与交易维度对照",
+          "cols": ["标的", "官方投资者页", "核心业务结构", "财报与会计口径注意点", "第三方估值口径核验"],
+          "rows": [
+            {
+              "entity": "英伟达 NVIDIA (NVDA)",
+              "url": "https://investor.nvidia.com",
+              "cells": {
+                "标的": {"val": "英伟达 NVIDIA (NASDAQ: NVDA)"},
+                "官方投资者页": {"val": "https://investor.nvidia.com"},
+                "核心业务结构": {"val": "数据中心算力芯片与网络占绝对主导（营收占比超 85%），受云厂商资本开支周期与出口管制直接影响"},
+                "财报与会计口径注意点": {"val": "采用美国 GAAP / Non-GAAP；财年截止于每年 1 月底，阅读季报必须核对实际截止自然日"},
+                "第三方估值口径核验": {
+                  "diff": [
+                    {
+                      "m": "千问",
+                      "v": "不同行情站 TTM PE 存在明显差异（按 GAAP 摊薄 EPS 与调整后口径相差约 1~2 倍）",
+                      "sid": "s1",
+                      "quote": "SEC Form 10-Q diluted GAAP EPS vs Non-GAAP diluted EPS"
+                    },
+                    {
+                      "m": "混元",
+                      "v": "远期前瞻 PE 取决于卖方一致预期样本区间，需以官方下一季营收与毛利率指引为锚",
+                      "sid": "s1",
+                      "quote": "Outlook section in NVIDIA quarterly financial results release"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "entity": "腾讯控股 Tencent (0700.HK)",
+              "url": "https://www.tencent.com/zh-cn/investors.html",
+              "cells": {
+                "标的": {"val": "腾讯控股 Tencent (0700.HK)"},
+                "官方投资者页": {"val": "https://www.tencent.com/zh-cn/investors.html"},
+                "核心业务结构": {"val": "增值服务（本土与国际游戏）、营销服务（视频号/搜索广告）、金融科技及企业服务"},
+                "财报与会计口径注意点": {"val": "采用 IFRS 准则并同步披露 Non-IFRS 经营盈利（剔除股份酬金及联营公司投资收益波动）"},
+                "第三方估值口径核验": {"val": "港币计价财报折算美元市值时受汇率快照与回购注销股本时滞影响，需以港交所披露易公告总股本为准"}
+              }
+            }
+          ]
+        },
+        {
+          "block": "step_playbook",
+          "title": "跨市场科技股一手财报交叉核对 3 步清单",
+          "steps": [
+            {
+              "no": 1,
+              "name": "先对齐财报截止自然日（Period Ended）",
+              "act": "打开双方官方投资者关系页，提取季报标题下的「止于 YYYY 年 M 月 D 日三个月」，切勿把美股科技公司的 FY27 直接当成 2027 自然年。",
+              "params": ["核对 Period Ended", "校准财年错位"],
+              "sids": ["s1", "s2"]
+            },
+            {
+              "no": 2,
+              "name": "区分 GAAP/IFRS 与 Non-GAAP/Non-IFRS 口径",
+              "act": "对比利润增速与市盈率时，确认两侧同为准则原值或同为剔除股权激励/投资公允价值变动后的经营口径。",
+              "params": ["统一盈利口径"],
+              "sids": ["s1", "s2"]
+            },
+            {
+              "no": 3,
+              "name": "核查资本开支（CapEx）与自由现金流联动",
+              "act": "算力买方（云与互联网大厂）单季资本开支激增会短期压低自由现金流，同时直接对应算力卖方的数据中心收入指引。",
+              "params": ["CapEx 交叉印证"],
+              "sids": ["s1", "s2"]
+            }
+          ],
+          "pitfalls": [
+            {
+              "level": "DESYNC",
+              "q": "直接采信聚合行情网站的单一前瞻 PE 或未更新总股本",
+              "a": "大额回购注销期间，部分第三方财经站的股本与汇率存在数周滞后；涉及关键估值决策请直接核对 SEC 10-Q/10-K 或港交所披露易季报原文。",
+              "sids": ["s1", "s2"]
+            }
+          ]
+        },
+        {
+          "block": "sources",
+          "items": [
+            {"id": "s1", "title": "NVIDIA Investor Relations - Financial Info & Quarterly Results", "url": "https://investor.nvidia.com", "domain": "investor.nvidia.com", "via": ["千问", "混元"]},
+            {"id": "s2", "title": "腾讯投资者关系 - 财务新闻稿与业绩公告", "url": "https://www.tencent.com/zh-cn/investors.html", "domain": "tencent.com", "via": ["千问", "混元"]}
+          ]
+        }
+      ]
+    }
+  ]
+}

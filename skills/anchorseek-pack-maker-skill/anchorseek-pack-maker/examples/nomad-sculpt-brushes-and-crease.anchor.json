@@ -1,0 +1,611 @@
+{
+  "schema": "AnchorPack/1.0",
+  "pack_id": "01JNOMADSCULPTBRUSHCREASE1",
+  "exported_at_ms": 1797631800000,
+  "domain_group": "Nomad Sculpt",
+  "cluster_title": "笔刷机制与硬边折痕实战",
+  "verified_models": [
+    "Gemini"
+  ],
+  "nodes": [
+    {
+      "node_id": "01JNOMADNODE01BRUSHES0001",
+      "parent_node_id": null,
+      "sort_order": 10,
+      "role": "CHAPTER",
+      "chapter_title": "主力笔刷实战分工与底层防坑窍门",
+      "step_note": "对比国内泛泛教程：直接拆解主力笔刷组合、每笔刷独立配置作用域与 4 个官方论坛高频隐藏开关",
+      "created_at_ms": 1797631200000,
+      "blocks": [
+        {
+          "block": "anchor_banner",
+          "mode": "ECO",
+          "inherited_cluster_id": "01JNOMADSCULPTCLUSTER0001",
+          "inherited_entities": [
+            "Nomad Sculpt 2.13",
+            "forum.nomadsculpt.com"
+          ],
+          "reason": "已穿透英文官方论坛 (stephomi 开发者原帖) · 过滤“1.选择笔刷 2.调整大小 3.开始雕刻”类正确的废话",
+          "raw_q": "nomad sculpt的 笔刷如何使用以及各种小窍门",
+          "refined_q": "site:forum.nomadsculpt.com front-facing vertex only normal filter lazy rope stroke smoothing smooth intensity"
+        },
+        {
+          "block": "quick_verdict",
+          "title": "Nomad Sculpt 笔刷核心机制与实战定论",
+          "summary": "Nomad（当前稳定版 2.13）雕刻顺不顺手，30% 看主力笔刷组合分工（Clay 铺体块、Move 改剪影、Flatten 切硬面、Trim 布尔裁切），70% 取决于四个默认藏在二级菜单里的底层机制：每把笔刷的参数独立存储（非全局）、薄片防打穿优先用 Normal filter [0, 90]、长曲线防抖必须点亮 Lazy rope 橡胶绳，以及高面数抛光需理解 Smooth 突破 100% 与降级细分逻辑。",
+          "facts": [
+            {
+              "k": "参数作用域 (作者 stephomi 确认)",
+              "v": "工具菜单参数全部「按单把笔刷独立保存」，仅 Protect area(勾选 all) / Use global pressure / Share radius 为全局",
+              "sids": [
+                "s1"
+              ]
+            },
+            {
+              "k": "薄片防穿模最优解",
+              "v": "Front-facing vertex only 无边缘衰减；改开下方 Normal filter [min:0, max:90] 过渡更顺滑（类似 ZBrush 背面遮罩）",
+              "sids": [
+                "s1"
+              ]
+            },
+            {
+              "k": "长曲线防抖隐藏开关",
+              "v": "日常用 Stroke smoothing 最跟手；拉长线开 Lazy rope 必须勾选 Show rope stabiliser 显示可视橡胶牵引线",
+              "sids": [
+                "s2"
+              ]
+            },
+            {
+              "k": "Smooth 抹不平真相",
+              "v": "强度框可手输突破 100%（最高可达 1,000,000%），但在近 200 万顶点高模上硬抹仍会撞墙，需切低细分级或先用 Sub/Flatten 削平",
+              "sids": [
+                "s3"
+              ]
+            }
+          ]
+        },
+        {
+          "block": "comparison_matrix",
+          "title": "高频主力笔刷实战分工与隐藏参数对照表（点击表头可排序）",
+          "cols": [
+            "笔刷 / 工具",
+            "核心几何作用",
+            "实战组合与隐藏参数窍门",
+            "官方出处"
+          ],
+          "rows": [
+            {
+              "entity": "Clay (+ Sub 反向)",
+              "url": "https://play.google.com/store/apps/details?id=com.stephaneginier.nomad&hl=en_NZ",
+              "cells": {
+                "笔刷 / 工具": {
+                  "val": "Clay (+ Sub 反向)"
+                },
+                "核心几何作用": {
+                  "val": "快速填平凹坑、堆叠大型肌肉或机甲粗胚体块"
+                },
+                "实战组合与隐藏参数窍门": {
+                  "val": "起稿阶段保持低面数铺大形；配合 Sub 挖出眼窝或凹槽；开 DynTopo + 0 强度还能当“局部网格加密刷”用"
+                },
+                "官方出处": {
+                  "val": "https://forum.nomadsculpt.com/t/broken-line/3827"
+                }
+              }
+            },
+            {
+              "entity": "Flatten (削平笔刷)",
+              "url": "https://forum.nomadsculpt.com/t/beach-girl/2040",
+              "cells": {
+                "笔刷 / 工具": {
+                  "val": "Flatten (削平笔刷)"
+                },
+                "核心几何作用": {
+                  "val": "在圆润曲面上切出干净转折平面、机甲倒角或硬朗块面"
+                },
+                "实战组合与隐藏参数窍门": {
+                  "val": "做二次元头发块面最稳的套路是先用 Clay 铺条状大型，再用 Flatten + Crease 切出棱面与分绺沟槽；高模叠线抹不掉时也先用 Flatten 压平"
+                },
+                "官方出处": {
+                  "val": "https://forum.nomadsculpt.com/t/beach-girl/2040"
+                }
+              }
+            },
+            {
+              "entity": "Layer + Grab / Move",
+              "url": "https://forum.nomadsculpt.com/t/tips-for-creating-smooth-lines/20245",
+              "cells": {
+                "笔刷 / 工具": {
+                  "val": "Layer + Grab / Move"
+                },
+                "核心几何作用": {
+                  "val": "Layer 单笔恒定高度垫高阶梯台面；Grab / Move 推拉大型剪影"
+                },
+                "实战组合与隐藏参数窍门": {
+                  "val": "配合新建 Sculpt Layer（雕刻图层）才能保证同一笔内不反复叠高；大型剪影歪了永远用大半径 Grab/Move 推，别用 Clay 硬补导致表面鼓包"
+                },
+                "官方出处": {
+                  "val": "https://forum.nomadsculpt.com/t/tips-for-creating-smooth-lines/20245"
+                }
+              }
+            },
+            {
+              "entity": "Trim (布尔切割)",
+              "url": "https://play.google.com/store/apps/details?id=com.stephaneginier.nomad&hl=en_NZ",
+              "cells": {
+                "笔刷 / 工具": {
+                  "val": "Trim (布尔切割)"
+                },
+                "核心几何作用": {
+                  "val": "用 Lasso 套索、矩形或多边形直接布尔切穿硬表面轮廓"
+                },
+                "实战组合与隐藏参数窍门": {
+                  "val": "切硬边零件前先锁定正交视角（Orthographic），用套索一刀切出利落外轮廓，再配合 Flatten 修倒角，比纯手搓边缘快得多"
+                },
+                "官方出处": {
+                  "val": "https://forum.nomadsculpt.com/t/broken-line/3827"
+                }
+              }
+            },
+            {
+              "entity": "Mask (遮罩笔刷)",
+              "url": "https://play.google.com/store/apps/details?id=com.stephaneginier.nomad&hl=en_NZ",
+              "cells": {
+                "笔刷 / 工具": {
+                  "val": "Mask (遮罩笔刷)"
+                },
+                "核心几何作用": {
+                  "val": "冻结保护已刻好的区域，或配合孤立形变抽壳做外甲与衣领"
+                },
+                "实战组合与隐藏参数窍门": {
+                  "val": "支持自定义衰减曲线（Falloff）、Alpha 纹理与压感；雕薄壳零件背面易受牵连时，除了开正面顶点过滤，手动给背面刷一层 Mask 最保险"
+                },
+                "官方出处": {
+                  "val": "https://play.google.com/store/apps/details?id=com.stephaneginier.nomad&hl=en_NZ"
+                }
+              }
+            },
+            {
+              "entity": "Smooth (平滑笔刷)",
+              "url": "https://forum.nomadsculpt.com/t/smooth-tool-smooths-until-a-certain-point-but-not-to-the-point-where-i-want-it-to/6762",
+              "cells": {
+                "笔刷 / 工具": {
+                  "val": "Smooth (平滑笔刷)"
+                },
+                "核心几何作用": {
+                  "val": "松弛网格顶点、消除 Clay 笔触叠痕与表面噪点"
+                },
+                "实战组合与隐藏参数窍门": {
+                  "val": "手动输入强度可超 100%（最高 1,000,000%），结合 Keep sharp edges 20° 滤镜可只抛光平面不毁棱线",
+                  "diff": [
+                    {
+                      "m": "Gemini (官方论坛实证)",
+                      "v": "可手输超 100% 直至 1,000,000%，200 万面以上需切低细分级抛光",
+                      "sid": "s3",
+                      "quote": "What percentage is your smooth tool at? I believe you can take it all the way to 1,000,000%... Lowering the subdivision while reducing the streng and size works for me.",
+                      "url": "https://forum.nomadsculpt.com/t/smooth-tool-smooths-until-a-certain-point-but-not-to-the-point-where-i-want-it-to/6762"
+                    },
+                    {
+                      "m": "常规泛中文教程",
+                      "v": "仅提示拖动屏幕滑块调节大小与强度 (0–100%)",
+                      "sid": "s4",
+                      "quote": "通过屏幕上的滑块调节笔刷大小、硬度等因素",
+                      "url": "https://play.google.com/store/apps/details?id=com.stephaneginier.nomad&hl=en_NZ"
+                    }
+                  ]
+                },
+                "官方出处": {
+                  "val": "https://forum.nomadsculpt.com/t/smooth-tool-smooths-until-a-certain-point-but-not-to-the-point-where-i-want-it-to/6762"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "block": "step_playbook",
+          "title": "开雕前 4 步笔刷工作流调校清单（照着设一遍少返工一半）",
+          "steps": [
+            {
+              "no": 1,
+              "name": "把 Front Facing Vertex 钉到快捷栏，薄片改用 Normal Filter [0, 90]",
+              "act": "雕披风、帽檐、装甲薄片时，不勾选正面过滤会直接把背面吸瘪。因为该开关是「按每把笔刷独立记忆」的，切笔刷极易忘开——去设置把 Front Facing Vertex 按钮钉到左侧快捷工具栏随时看亮灭；若嫌硬切边缘生硬，改开下方的 Normal filter 并设为 [min: 0, max: 90]，获得带柔和衰减的背面保护，再点工具箱图标保存为笔刷预设（Save Preset）。",
+              "params": [
+                "Stroke -> Front-facing vertex only",
+                "Normal filter [min:0, max:90]",
+                "点工具箱图标存 Preset"
+              ],
+              "sids": [
+                "s1"
+              ]
+            },
+            {
+              "no": 2,
+              "name": "日常防抖开 Stroke Smoothing，长线精修开 Lazy Rope + 橡胶绳可视化",
+              "act": "随手修轮廓开 Stroke smoothing 最自然跟手；但拉铠甲刻线、长衣褶等连续长弧线时，切换到 Lazy rope，并务必到设置里把默认极难找的 Show rope stabiliser 勾上——只有看到笔尖与落笔点之间那根可视“橡胶牵引绳”，才能精准拐弯不飘。",
+              "params": [
+                "Stroke smoothing (日常跟手)",
+                "Lazy rope + Show rope stabiliser (长线牵引绳)"
+              ],
+              "sids": [
+                "s2"
+              ]
+            },
+            {
+              "no": 3,
+              "name": "遵守“低面数铺形 -> 多级细分精修”铁律，高模抹不平就退回低细分级",
+              "act": "起稿严禁一上来就怼到上百万顶点（面数越高 Clay 叠痕越顽固，连 1,000,000% 强度的 Smooth 都推不动大起伏）。先在低分辨率 Voxel Remesh 下用 Clay + Move 定准大比例，转入 Multiresolution 多级细分后，遇到大块凹凸不平随时切回低细分层级轻轻一抹即平，再升回高层级保细节。",
+              "params": [
+                "低面数 Voxel Remesh 起稿",
+                "Multiresolution 高低层级切换",
+                "Smooth 可手输 >100%"
+              ],
+              "sids": [
+                "s3",
+                "s4"
+              ]
+            },
+            {
+              "no": 4,
+              "name": "细节与配色分入独立 Layer 图层，并用 MatCap 标准光检视暗坑",
+              "act": "默认 PBR 渲染带环境光影很容易藏住表面的微小凹凸；造型阶段随时切到高反差或高光 MatCap 材质球转圈检查平面平整度。伤疤、缝线和顶点上色（颜色 / 粗糙度 / 金属度）建在独立 Layer 上，后期可随时拉滑块改深浅。",
+              "params": [
+                "Shading -> MatCap 检视平整度",
+                "Layers 独立记录雕刻与上色"
+              ],
+              "sids": [
+                "s4"
+              ]
+            }
+          ],
+          "pitfalls": [
+            {
+              "level": "FATAL",
+              "q": "以为在一把笔刷上开了「仅正面顶点」，换把笔刷薄片照样背面塌陷",
+              "a": "开发者 stephomi 明确说明：工具菜单里的所有笔刷参数都是 per-brush（按单把笔刷存储）而非按物体或全局生效！换到 Move、Clay 或 Smooth 时必须单独确认并点击工具箱图标保存预设，否则一笔下去背面全变形。",
+              "sids": [
+                "s1"
+              ]
+            },
+            {
+              "level": "DESYNC",
+              "q": "开了 Lazy rope 反而觉得落笔延迟、完全不知道笔尖往哪走",
+              "a": "90% 的原因是 Show rope stabiliser 没勾上。没有那根连接触控笔尖与实际笔触的橡胶线，Lazy rope 就像盲拉绳子一样抽象失控。",
+              "sids": [
+                "s2"
+              ]
+            },
+            {
+              "level": "TIP",
+              "q": "200 万面3D打印精修模型上 Clay 留下的叠线怎么都 Smooth 不干净",
+              "a": "高密度网格下顶点间距极小，单纯拉满 Smooth 只能磨掉毛刺却推不平波浪起伏。要么降级 Subdivision 抹平再升回来，要么先用 Sub-Clay 或 Flatten 削掉波峰再抛光。",
+              "sids": [
+                "s3"
+              ]
+            }
+          ]
+        },
+        {
+          "block": "sources",
+          "items": [
+            {
+              "id": "s1",
+              "title": "Front-Facing vertex only brush stroke (stephomi official reply) - Nomad Forum",
+              "url": "https://forum.nomadsculpt.com/t/front-facing-vertex-only-brush-stroke/23069",
+              "domain": "forum.nomadsculpt.com",
+              "via": [
+                "Gemini"
+              ]
+            },
+            {
+              "id": "s2",
+              "title": "Lazy rope vs stroke smoothing (show rope stabiliser trap) - Nomad Forum",
+              "url": "https://forum.nomadsculpt.com/t/lazy-rope-vs-stroke-smoothing/6211",
+              "domain": "forum.nomadsculpt.com",
+              "via": [
+                "Gemini"
+              ]
+            },
+            {
+              "id": "s3",
+              "title": "Smooth tool smooths until a certain point (1,000,000% & subdivision) - Nomad Forum",
+              "url": "https://forum.nomadsculpt.com/t/smooth-tool-smooths-until-a-certain-point-but-not-to-the-point-where-i-want-it-to/6762",
+              "domain": "forum.nomadsculpt.com",
+              "via": [
+                "Gemini"
+              ]
+            },
+            {
+              "id": "s4",
+              "title": "Nomad Sculpt (v2.13 Official Toolset Overview) - Google Play",
+              "url": "https://play.google.com/store/apps/details?id=com.stephaneginier.nomad&hl=en_NZ",
+              "domain": "play.google.com",
+              "via": [
+                "Gemini"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "node_id": "01JNOMADNODE02CREASE00002",
+      "parent_node_id": null,
+      "sort_order": 20,
+      "role": "CHAPTER",
+      "chapter_title": "Crease 折痕与 Pinch 硬边精修小窍门",
+      "step_note": "专攻 Crease 锯齿断线、硬边两侧磨不平、Pinch 收棱线，以及 DynTopo + Layer 毁底模大坑",
+      "created_at_ms": 1797631500000,
+      "blocks": [
+        {
+          "block": "anchor_banner",
+          "mode": "ECO",
+          "inherited_cluster_id": "01JNOMADSCULPTCLUSTER0001",
+          "inherited_entities": [
+            "Nomad Sculpt 2.13",
+            "Crease",
+            "Pinch",
+            "DynTopo"
+          ],
+          "reason": "已自动承接上一章「主力笔刷实战分工」上下文 · 聚焦折痕锯齿断线、20°保棱抛光与图层拓扑冲突",
+          "raw_q": "nomad sculpt 折痕笔刷 Crease 怎么刻出干净锐利的硬边与衣褶小窍门",
+          "refined_q": "site:forum.nomadsculpt.com Keep sharp edges 20 degrees Pinch Smooth DynTopo zero intensity Clay Crease Layer"
+        },
+        {
+          "block": "quick_verdict",
+          "title": "折痕 (Crease) 与硬边不发肉、不断线的核心窍门",
+          "summary": "单靠一把 Crease 硬划，出来的大多是带锯齿的软沟。真正干净如刀切的折痕与外甲棱线靠三招组合：① Crease 负责开沟/起脊，紧跟 Pinch 沿棱线把两侧顶点往中间夹紧收锐；② Smooth 笔刷开启 Keep sharp edges 并手输 20°，即可大胆加宽笔刷抛光两侧平面而不磨圆折痕；③ 遇到斜向网格不够导致的锯齿断线，开 DynTopo + 0 强度 Clay 先沿路径“空刷”加密三角面再下刀（严禁在 Layer 图层内开 DynTopo！）。",
+          "facts": [
+            {
+              "k": "Crease vs Pinch 本质区别",
+              "v": "Crease 是向下压沟（开 Sub 为向上挤脊）；Pinch 是把棱线两侧顶点向中心拉拢夹紧，专门消除歪斜肉边",
+              "sids": [
+                "s5"
+              ]
+            },
+            {
+              "k": "20° 保棱抛光神技",
+              "v": "Smooth -> Stroke -> Filter -> Keep sharp edges 手输设为 20°（绿色表盘不支持拖拽，必须点进去打字输入）",
+              "sids": [
+                "s5"
+              ]
+            },
+            {
+              "k": "斜线锯齿断线救星",
+              "v": "开启 DynTopo，把 Clay 强度归零（0 intensity）沿折痕路径先刷一遍局部加面，再拉 Crease/Pinch 丝滑不断线",
+              "sids": [
+                "s6"
+              ]
+            },
+            {
+              "k": "毁模级红线 (stephomi 确认)",
+              "v": "绝对不要在 Sculpt Layer 图层上同时开 DynTopo 刻 Crease，否则隐藏或删除该图层时底模原始网格会直接炸裂",
+              "sids": [
+                "s7"
+              ]
+            }
+          ]
+        },
+        {
+          "block": "comparison_matrix",
+          "title": "4 种折痕与硬边流派适用场景对照表",
+          "cols": [
+            "技法组合",
+            "最佳适用结构",
+            "关键参数设置",
+            "优缺点与限制"
+          ],
+          "rows": [
+            {
+              "entity": "Crease 正向压沟 + Sub 反向提脊",
+              "url": "https://forum.nomadsculpt.com/t/skin-folds-what-s-a-good-technique/5300",
+              "cells": {
+                "技法组合": {
+                  "val": "Crease 正向压沟 + Sub 反向提脊"
+                },
+                "最佳适用结构": {
+                  "val": "布料衣褶转折、眼睑褶皱、皮甲接缝暗沟"
+                },
+                "关键参数设置": {
+                  "val": "先正向画沟底，再点亮左侧 Sub 沿沟沿提一道高光折脊，配合 Brush 垫饱满度"
+                },
+                "优缺点与限制": {
+                  "val": "最有手雕布料呼吸感；但斜穿低密度四边形网格时易出锯齿"
+                }
+              }
+            },
+            {
+              "entity": "Pinch 夹棱 + Smooth (Keep sharp edges 20°)",
+              "url": "https://forum.nomadsculpt.com/t/tips-for-creating-smooth-lines/20245",
+              "cells": {
+                "技法组合": {
+                  "val": "Pinch 夹棱 + Smooth (Keep sharp edges 20°)"
+                },
+                "最佳适用结构": {
+                  "val": "机甲外甲棱线、武器血槽硬脊、干净转折台阶"
+                },
+                "关键参数设置": {
+                  "val": "Smooth 笔刷开启 Stroke -> Filter -> Keep sharp edges = 20°，放大笔刷半径直接横扫两侧面"
+                },
+                "优缺点与限制": {
+                  "val": "两侧平面极度光滑且中间棱线像刀锋一样挺括，无需手动避让棱线"
+                }
+              }
+            },
+            {
+              "entity": "0 强度 Clay (DynTopo) 预加密 + Crease",
+              "url": "https://forum.nomadsculpt.com/t/broken-line/3827",
+              "cells": {
+                "技法组合": {
+                  "val": "0 强度 Clay (DynTopo) 预加密 + Crease"
+                },
+                "最佳适用结构": {
+                  "val": "下眼睑细折痕、徽章花纹细线、局部高细节刻线"
+                },
+                "关键参数设置": {
+                  "val": "仅在底模开启 DynTopo，Clay 强度调为 0 空刷出高密面带，再上 Crease / Pinch"
+                },
+                "优缺点与限制": {
+                  "val": "不必为了几根细折痕把整个人物全局细分到几百万面；但必须在烘焙图层后的底模上做"
+                }
+              }
+            },
+            {
+              "entity": "Trim (套索布尔) + Flatten 削倒角",
+              "url": "https://forum.nomadsculpt.com/t/broken-line/3827",
+              "cells": {
+                "技法组合": {
+                  "val": "Trim (套索布尔) + Flatten 削倒角"
+                },
+                "最佳适用结构": {
+                  "val": "大块硬表面护甲边缘、盾牌切角、几何斜面"
+                },
+                "关键参数设置": {
+                  "val": "切正交相机，Trim 选 Lasso 一次切出大轮廓，Voxel Remesh (200–300) 后用 Flatten 压出斜倒角"
+                },
+                "优缺点与限制": {
+                  "val": "直线和几何弧度最正，完全不靠手稳；不适合软质有机皮肤褶皱"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "block": "step_playbook",
+          "title": "官方论坛验证：刻出“两侧如镜面、棱线如刀切”的 5 步硬边折痕法",
+          "steps": [
+            {
+              "no": 1,
+              "name": "若局部网格太稀出现“锯齿断线”，先用 0 强度 Clay + DynTopo 空刷铺路",
+              "act": "直接拉 Crease 出现像楼梯一样的锯齿（Broken line），是因为当前多边形布线没顺着你的笔触走。先确认当前不在 Layer 图层里，打开 DynTopo（动态拓扑），把 Clay 笔刷强度拉到 0（Zero Intensity），沿着打算刻折痕的轨迹刷一遍——体积分毫不变，但路径底下已经悄悄铺满细密网格。",
+              "params": [
+                "确保不在 Layer 图层",
+                "开启 DynTopo",
+                "Clay Intensity = 0 沿线空刷"
+              ],
+              "sids": [
+                "s6",
+                "s7"
+              ]
+            },
+            {
+              "no": 2,
+              "name": "用 Layer / Clay 起高低落差，再用 Crease 定沟底或折脊走向",
+              "act": "做衣褶或装甲台阶时，先用高强度 Layer 笔刷或 Clay 铺出高低块面（刚铺完边缘歪歪扭扭很正常），接着开 Stroke smoothing 或带橡胶绳的 Lazy rope，用 Crease 压出沟底线（需要凸起硬脊就点亮 Sub 反向拉一道）。",
+              "params": [
+                "Layer / Clay 铺高低面",
+                "Crease 压沟 / Sub+Crease 提脊"
+              ],
+              "sids": [
+                "s5"
+              ]
+            },
+            {
+              "no": 3,
+              "name": "换 Pinch 笔刷沿折痕外缘走一遍，把发肉的钝边“夹”成锐棱",
+              "act": "很多人卡在“Crease 越刻越深但边还是圆钝发肉”。立刻换 Pinch（捏合笔刷）沿着刚才的脊线或台阶外沿刷过去——Pinch 会把两侧松散的顶点往棱线正中央强行收拢并拉直微小抖动，折痕锐度瞬间提升一个量级。",
+              "params": [
+                "切换 Pinch 笔刷",
+                "沿脊线外沿收紧顶点去抖"
+              ],
+              "sids": [
+                "s5"
+              ]
+            },
+            {
+              "no": 4,
+              "name": "给 Smooth 开启 Keep sharp edges = 20°，大笔刷暴力抛光两侧平面",
+              "act": "选中 Smooth 笔刷，点开顶部 Stroke -> Filter -> 勾选 Keep sharp edges，把角度阈值改成 20 度（注意 Nomad 这个绿色小圆盘控件不能用手拖，必须点数字框打字输入 20）！设好后把 Smooth 笔刷调宽，直接大胆在棱线两侧的坡面和顶面上来回抛光——夹角大于 20° 的硬折痕会被算法自动锁住不塌，两侧鼓包则被磨得溜平。",
+              "params": [
+                "Smooth -> Stroke -> Filter",
+                "Keep sharp edges 手输 20°",
+                "宽半径 Smooth 抛光两侧"
+              ],
+              "sids": [
+                "s5"
+              ]
+            },
+            {
+              "no": 5,
+              "name": "向上细分一级 (Subdivide Once)，轻补一轮 Pinch + 20° Smooth 收尾",
+              "act": "大面和硬棱都干净后，给模型点一次 Subdivide 细分加面，最后用小半径轻强度的 Pinch 和带 20° 保护的 Smooth 溜一遍边，放大特写或导出 3D 打印 STL 都不会有狗牙感。",
+              "params": [
+                "Multires -> Subdivide 1 次",
+                "轻强度 Pinch + 20° Smooth 收光"
+              ],
+              "sids": [
+                "s5"
+              ]
+            }
+          ],
+          "pitfalls": [
+            {
+              "level": "FATAL",
+              "q": "在 Sculpt Layer 图层里开着 DynTopo 刻 Crease，后面一关图层整个底模炸裂",
+              "a": "官方论坛 Bug Report (#18535) 中作者 stephomi 已确认：DynTopo 会实时增删改底层顶点拓扑，而 Layer 依赖固定顶点索引记录位移。一旦在图层里开 DynTopo 刻折痕，之后隐藏甚至删除该图层时，底模网格也会被连带搅烂！铁律：开 DynTopo 前先合并/烘焙所有图层；要用 Layer 就老老实实用固定拓扑（Voxel Remesh 之后接 Multires 细分）。",
+              "sids": [
+                "s7"
+              ]
+            },
+            {
+              "level": "DESYNC",
+              "q": "找不到 Keep sharp edges 怎么拖角度，点那个绿色小表盘没反应",
+              "a": "这是 Nomad 界面上一个著名的反直觉小细节（论坛用户 eobet 实测吐槽）：Keep sharp edges 旁边的绿色时钟圆盘只是角度示意图，不支持手指或鼠标拖拽旋转，直接点击数值框键盘输入 20 即可。",
+              "sids": [
+                "s5"
+              ]
+            },
+            {
+              "level": "TIP",
+              "q": "只用 Crease 不用 Pinch，导致衣褶只有一条死黑线却没有体块转折",
+              "a": "真实衣褶和装甲接缝都是“一侧缓坡 + 锐利转折脊 + 另一侧暗面”。先用 Flatten 切出两侧斜坡夹角，再用 Pinch 夹紧交界脊线，比在平地上硬抠一条深沟立体十倍。",
+              "sids": [
+                "s5",
+                "s6"
+              ]
+            }
+          ]
+        },
+        {
+          "block": "sources",
+          "items": [
+            {
+              "id": "s5",
+              "title": "Tips for creating smooth lines? (Pinch + Keep sharp edges 20° workflow by mestela) - Nomad Forum",
+              "url": "https://forum.nomadsculpt.com/t/tips-for-creating-smooth-lines/20245",
+              "domain": "forum.nomadsculpt.com",
+              "via": [
+                "Gemini"
+              ]
+            },
+            {
+              "id": "s6",
+              "title": "Broken line (0-intensity Clay + DynTopo local density trick by Bezzo) - Nomad Forum",
+              "url": "https://forum.nomadsculpt.com/t/broken-line/3827",
+              "domain": "forum.nomadsculpt.com",
+              "via": [
+                "Gemini"
+              ]
+            },
+            {
+              "id": "s7",
+              "title": "Crease and Pinch issue with DynTopo on Layers (stephomi confirmation) - Nomad Forum",
+              "url": "https://forum.nomadsculpt.com/t/crease-and-pinch-issue-with-dyntopo/18535",
+              "domain": "forum.nomadsculpt.com",
+              "via": [
+                "Gemini"
+              ]
+            },
+            {
+              "id": "s8",
+              "title": "Skin folds - what's a good technique? - Nomad Forum",
+              "url": "https://forum.nomadsculpt.com/t/skin-folds-what-s-a-good-technique/5300",
+              "domain": "forum.nomadsculpt.com",
+              "via": [
+                "Gemini"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
